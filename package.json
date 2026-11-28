@@ -1,0 +1,1 @@
+{"name":"alumni-reunion-launcher","version":"1.0.0","private":true,"scripts":{"dev":"node ./ระบบเลี้ยงรุ่น/start-all.js","start":"node ./ระบบเลี้ยงรุ่น/start-all.js"}}

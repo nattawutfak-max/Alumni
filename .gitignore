@@ -1,0 +1,7 @@
+/ระบบเลี้ยงรุ่น/
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+*.log
