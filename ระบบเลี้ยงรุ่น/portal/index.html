@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ระบบงานเลี้ยงรุ่น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f4f5ff; --bar: #ffffff; --ink: #1d2350; --muted: #6b7099;
+    --line: #e3e5f5; --accent: #5b5bd6; --accent-soft: #ecebff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: 'Prompt', system-ui, sans-serif; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; }
+  header { background: var(--bar); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 16px; padding: 0 16px; min-height: 56px; flex-wrap: wrap; }
+  .brand { font-weight: 700; font-size: 17px; white-space: nowrap; cursor: pointer; }
+  nav { display: flex; gap: 4px; overflow-x: auto; flex: 1; scrollbar-width: none; }
+  nav a { text-decoration: none; color: var(--muted); padding: 8px 14px; border-radius: 10px; font-size: 14px; white-space: nowrap; font-weight: 500; }
+  nav a:hover { background: var(--accent-soft); color: var(--ink); }
+  nav a.active { background: var(--accent); color: #fff; }
+  .open-new { font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .open-new:hover { color: var(--accent); }
+  main { flex: 1; position: relative; min-height: 0; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; display: none; }
+  iframe.show { display: block; }
+  #home { position: absolute; inset: 0; overflow: auto; padding: 32px 16px; display: none; }
+  #home.show { display: block; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; transition: transform .12s, box-shadow .12s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(60, 60, 140, .1); }
+  .card .tag { font-size: 12px; color: var(--accent); font-weight: 600; }
+  .card h2 { margin: 0; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .status { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .status.up::before { content: '● '; color: #22a06b; }
+  .status.down::before { content: '● '; color: #d14343; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" data-tab="home">ระบบงานเลี้ยงรุ่น</div>
+  <nav id="nav"></nav>
+  <a class="open-new" id="openNew" target="_blank" rel="noopener">เปิดในแท็บใหม่ ↗</a>
+</header>
+<main>
+  <section id="home">
+    <div class="wrap">
+      <h1>ระบบงานเลี้ยงรุ่น</h1>
+      <p class="lead">รวมทุกส่วนของระบบไว้ในที่เดียว เลือกส่วนที่ต้องการใช้งาน</p>
+      <div class="grid" id="cards"></div>
+    </div>
+  </section>
+</main>
+<script>
+  const host = location.hostname;
+  // พอร์ตของแต่ละระบบ อ่านจาก start-all.js (ค่าเริ่มต้น 3001 / 3002 / 3003)
+  const PORTS = { admin: 3001, kiosk: 3002, user: 3003 };
+  try {
+    const x = new XMLHttpRequest(); x.open('GET', '/config.json', false); x.send();
+    if (x.status === 200) Object.assign(PORTS, JSON.parse(x.responseText));
+  } catch {}
+  const at = (port, p) => `${location.protocol}//${host}:${port}${p}`;
+
+  // แต่ละเว็บยังเป็นโปรเจกต์เดิม แค่นำมาแสดงในพอร์ทัลนี้
+  const TABS = [
+    { id: 'user', label: 'ผู้ใช้งาน / ลงทะเบียน', url: at(PORTS.user, '/'), tag: 'User', desc: 'ลงทะเบียน เลือกแพ็กเกจ เสื้อรุ่น ชำระเงิน และบัตร QR' },
+    { id: 'dashboard', label: 'แดชบอร์ดแอดมิน', url: at(PORTS.admin, '/'), tag: 'Admin', desc: 'สรุปยอด จัดการผู้เข้าร่วม บัตร เสื้อ โทเคน รายงาน' },
+    { id: 'kiosk', label: 'KIOSK เช็กอิน', url: at(PORTS.kiosk, '/'), tag: 'Kiosk', desc: 'สแกน QR เช็กอินเข้างาน' },
+  ];
+
+  const nav = document.getElementById('nav');
+  const main = document.querySelector('main');
+  const home = document.getElementById('home');
+  const openNew = document.getElementById('openNew');
+  const frames = {};
+
+  nav.innerHTML = TABS.map(t => `<a href="#${t.id}" data-tab="${t.id}">${t.label}</a>`).join('');
+  document.getElementById('cards').innerHTML = TABS.map(t => `
+    <a class="card" href="#${t.id}">
+      <span class="tag">${t.tag}</span><h2>${t.label}</h2><p>${t.desc}</p>
+      <span class="status" data-status="${t.id}">กำลังตรวจสอบ...</span>
+    </a>`).join('');
+  document.querySelector('.brand').onclick = () => { location.hash = ''; };
+
+  function show(id) {
+    const tab = TABS.find(t => t.id === id);
+    home.classList.toggle('show', !tab);
+    nav.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.tab === id));
+    Object.values(frames).forEach(f => f.classList.remove('show'));
+    openNew.style.visibility = tab ? 'visible' : 'hidden';
+    document.title = tab ? `${tab.label} · ระบบงานเลี้ยงรุ่น` : 'ระบบงานเลี้ยงรุ่น';
+    if (!tab) return checkStatus();
+    // สร้าง iframe ครั้งเดียวต่อหน้า เพื่อให้สลับแท็บแล้วข้อมูลที่กรอกค้างไว้ไม่หาย
+    if (!frames[id]) {
+      const f = document.createElement('iframe');
+      f.src = tab.url;
+      f.title = tab.label;
+      f.allow = 'camera; microphone; clipboard-write';
+      main.appendChild(f);
+      frames[id] = f;
+    }
+    frames[id].classList.add('show');
+    openNew.href = tab.url;
+  }
+
+  function checkStatus() {
+    TABS.forEach(t => {
+      const el = document.querySelector(`[data-status="${t.id}"]`);
+      fetch(t.url, { mode: 'no-cors', cache: 'no-store' })
+        .then(() => { el.textContent = 'พร้อมใช้งาน'; el.className = 'status up'; })
+        .catch(() => { el.textContent = 'ยังไม่ได้เปิดเซิร์ฟเวอร์'; el.className = 'status down'; });
+    });
+  }
+
+  window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+</script>
+</body>
+</html>

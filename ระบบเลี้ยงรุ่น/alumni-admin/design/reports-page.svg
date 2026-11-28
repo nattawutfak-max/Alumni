@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="12" flood-color="#254d7d" flood-opacity=".07"/>
+    </filter>
+    <style>
+      text { font-family: Prompt, Sarabun, Arial, sans-serif; }
+      .muted { fill: #91a0b6; }
+      .nav { fill: #71829b; font-size: 14px; }
+      .small { font-size: 12px; }
+    </style>
+  </defs>
+  <rect width="1440" height="1000" fill="#f5f8fc"/>
+
+  <!-- Sidebar -->
+  <rect width="250" height="1000" fill="#fff"/>
+  <path d="M249 0v1000" stroke="#e8eef7"/>
+  <rect x="28" y="27" width="43" height="43" rx="13" fill="#347fe3"/>
+  <path d="M39 47l10-7 11 7v12H39zM36 47l13-10 14 10M45 53h8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="83" y="46" fill="#263e66" font-size="16" font-weight="700">Alumni Reunion</text>
+  <text x="83" y="65" class="muted small">ระบบจัดการงานเลี้ยงรุ่น</text>
+  <text x="28" y="118" class="muted small" letter-spacing="1.2">เมนูหลัก</text>
+
+  <g class="nav">
+    <rect x="16" y="135" width="218" height="44" rx="10" fill="#f1f6ff"/>
+    <rect x="16" y="135" width="3" height="44" rx="2" fill="#347fe3"/>
+    <circle cx="39" cy="157" r="8" fill="none" stroke="#347fe3" stroke-width="1.8"/><path d="M39 152v6l4 2" fill="none" stroke="#347fe3" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="60" y="162" fill="#3476cf" font-weight="600">แดชบอร์ด</text>
+    <circle cx="39" cy="207" r="7" fill="none" stroke="#8b9bb0" stroke-width="1.8"/><path d="M27 224c1-7 5-10 12-10s11 3 12 10" fill="none" stroke="#8b9bb0" stroke-width="1.8"/>
+    <text x="60" y="212">ผู้เข้าร่วมงาน</text>
+    <path d="M31 247h16v17H31zM35 247v-4h8v4M35 253h8M35 258h8" fill="none" stroke="#8b9bb0" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="60" y="260">บัตรและแพ็กเกจ</text>
+    <path d="M32 287h14l4 5-4 5H32zM36 287v10" fill="none" stroke="#8b9bb0" stroke-width="1.7" stroke-linejoin="round"/>
+    <text x="60" y="300">เสื้อที่ระลึก</text>
+    <circle cx="39" cy="337" r="9" fill="none" stroke="#8b9bb0" stroke-width="1.7"/><path d="M39 331v12M35 334h7M35 340h7" fill="none" stroke="#8b9bb0" stroke-width="1.5"/>
+    <text x="60" y="342">จัดการผู้ใช้</text>
+    <path d="M31 374h16v19H31zM35 380h8M35 384h8M35 388h5" fill="none" stroke="#347fe3" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="60" y="388" fill="#3476cf" font-weight="700">รายงาน</text>
+    <circle cx="39" cy="429" r="8" fill="none" stroke="#8b9bb0" stroke-width="1.8"/><path d="M39 424v6l4 2" fill="none" stroke="#8b9bb0" stroke-width="1.8"/>
+    <text x="60" y="434">ตั้งค่าระบบ</text>
+    <circle cx="39" cy="474" r="9" fill="none" stroke="#8b9bb0" stroke-width="1.8"/><text x="36" y="479" fill="#8b9bb0" font-size="13" font-weight="700">?</text>
+    <text x="60" y="479">ช่วยเหลือ</text>
+  </g>
+  <rect x="18" y="886" width="214" height="85" rx="13" fill="#f7f9fd"/>
+  <text x="34" y="915" fill="#344b6c" font-size="13" font-weight="600">Alumni Reunion</text>
+  <text x="34" y="938" class="muted small">ระบบพร้อมใช้งาน</text>
+
+  <!-- Top bar -->
+  <rect x="250" width="1190" height="74" fill="#fff"/>
+  <path d="M250 73.5h1190" stroke="#e8eef7"/>
+  <text x="284" y="44" fill="#8b9bb0" font-size="13">หน้าหลัก</text>
+  <text x="338" y="44" fill="#b2bdcc" font-size="13">/</text>
+  <text x="354" y="44" fill="#344b6c" font-size="13" font-weight="600">รายงาน</text>
+  <rect x="1083" y="19" width="208" height="36" rx="9" fill="#f7f9fc" stroke="#e6edf6"/>
+  <circle cx="1102" cy="36" r="6" fill="none" stroke="#96a6bc" stroke-width="1.5"/><path d="M1107 41l5 5" stroke="#96a6bc" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="1120" y="41" fill="#9aa9bd" font-size="11">ค้นหา...</text>
+  <circle cx="1325" cy="37" r="16" fill="#e8f1ff"/><text x="1325" y="41" text-anchor="middle" fill="#3975c9" font-size="11" font-weight="700">A</text>
+  <text x="1350" y="35" fill="#344b6c" font-size="11" font-weight="600">ผู้ดูแลระบบ</text>
+  <text x="1350" y="50" class="muted" font-size="9">Administrator</text>
+
+  <!-- Report heading -->
+  <text x="286" y="121" fill="#4385d7" font-size="11" font-weight="700" letter-spacing="1.3">ภาพรวมข้อมูล</text>
+  <circle cx="277" cy="117" r="3" fill="#4385d7"/>
+  <text x="286" y="159" fill="#263e66" font-size="29" font-weight="700">รายงาน</text>
+  <text x="286" y="185" class="muted" font-size="13">สรุปข้อมูลการลงทะเบียนและสินค้า พร้อมส่งออกเป็นไฟล์ CSV</text>
+
+  <!-- Metric cards -->
+  <g filter="url(#shadow)">
+    <rect x="286" y="218" width="264" height="126" rx="14" fill="#fff" stroke="#e8eef7"/>
+    <rect x="566" y="218" width="264" height="126" rx="14" fill="#fff" stroke="#e8eef7"/>
+    <rect x="846" y="218" width="264" height="126" rx="14" fill="#fff" stroke="#e8eef7"/>
+    <rect x="1126" y="218" width="264" height="126" rx="14" fill="#fff" stroke="#e8eef7"/>
+  </g>
+  <rect x="306" y="238" width="42" height="42" rx="12" fill="#eaf3ff"/>
+  <circle cx="327" cy="251" r="7" fill="none" stroke="#4385d7" stroke-width="1.8"/><path d="M315 272c1-7 5-10 12-10s11 3 12 10" fill="none" stroke="#4385d7" stroke-width="1.8"/>
+  <text x="364" y="253" class="muted" font-size="12">ผู้ลงทะเบียนทั้งหมด</text>
+  <text x="364" y="281" fill="#263e66" font-size="25" font-weight="700">128 <tspan fill="#91a0b6" font-size="12" font-weight="400">คน</tspan></text>
+  <text x="306" y="320" fill="#32a77c" font-size="10">อัปเดตตามข้อมูลล่าสุด</text>
+
+  <rect x="586" y="238" width="42" height="42" rx="12" fill="#f0edff"/>
+  <path d="M599 259l6 6 11-13" fill="none" stroke="#8172ed" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="644" y="253" class="muted" font-size="12">ชำระเงินแล้ว</text>
+  <text x="644" y="281" fill="#263e66" font-size="25" font-weight="700">96 <tspan fill="#91a0b6" font-size="12" font-weight="400">คน</tspan></text>
+  <text x="586" y="320" fill="#8172ed" font-size="10">75% ของผู้ลงทะเบียน</text>
+
+  <rect x="866" y="238" width="42" height="42" rx="12" fill="#fff0f3"/>
+  <path d="M878 250h18l-2 14h-14zM882 250v-4h10v4M882 257h10" fill="none" stroke="#e87898" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="924" y="253" class="muted" font-size="12">ยอดขายโดยประมาณ</text>
+  <text x="924" y="281" fill="#263e66" font-size="24" font-weight="700">174,400 <tspan fill="#91a0b6" font-size="12" font-weight="400">บาท</tspan></text>
+  <text x="866" y="320" fill="#e87898" font-size="10">จากรายการที่ชำระแล้ว</text>
+
+  <rect x="1146" y="238" width="42" height="42" rx="12" fill="#fff4e5"/>
+  <circle cx="1167" cy="259" r="11" fill="none" stroke="#d69b39" stroke-width="1.7"/><path d="M1167 252v14M1163 255h7M1163 262h7" fill="none" stroke="#d69b39" stroke-width="1.4"/>
+  <text x="1204" y="253" class="muted" font-size="12">สต็อกโทเคน</text>
+  <text x="1204" y="281" fill="#263e66" font-size="25" font-weight="700">930 <tspan fill="#91a0b6" font-size="12" font-weight="400">โทเคน</tspan></text>
+  <text x="1146" y="320" fill="#d69b39" font-size="10">ยอดคงเหลือรวม</text>
+
+  <!-- CSV export panel -->
+  <rect x="286" y="371" width="1104" height="438" rx="15" fill="#fff" stroke="#e8eef7" filter="url(#shadow)"/>
+  <text x="314" y="412" fill="#30496e" font-size="16" font-weight="700">ส่งออกรายงาน</text>
+  <text x="314" y="436" class="muted" font-size="12">ดาวน์โหลดข้อมูลปัจจุบันเป็นไฟล์ CSV เปิดได้ด้วยโปรแกรมตารางคำนวณ</text>
+  <path d="M314 458h1048" stroke="#edf1f7"/>
+
+  <rect x="314" y="482" width="1048" height="86" rx="11" fill="#fbfcff" stroke="#edf1f7"/>
+  <rect x="332" y="501" width="48" height="48" rx="12" fill="#eaf3ff"/>
+  <path d="M346 511h17l5 5v22h-22zM363 511v6h5M351 524h12M351 530h12M351 536h9" fill="none" stroke="#4385d7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="398" y="515" fill="#344b6c" font-size="13" font-weight="600">ข้อมูลผู้เข้าร่วมงาน</text>
+  <text x="398" y="538" class="muted" font-size="11">รายชื่อ ข้อมูลติดต่อ แพ็กเกจ และสถานะการชำระเงิน</text>
+  <rect x="1211" y="505" width="130" height="40" rx="9" fill="#fff" stroke="#dfe8f4"/>
+  <path d="M1230 518v12m-5-5 5 5 5-5M1225 535h10" fill="none" stroke="#587195" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1244" y="530" fill="#587195" font-size="11">ส่งออก CSV</text>
+
+  <rect x="314" y="582" width="1048" height="86" rx="11" fill="#fbfcff" stroke="#edf1f7"/>
+  <rect x="332" y="601" width="48" height="48" rx="12" fill="#f0edff"/>
+  <path d="M345 612h22v26h-22zM350 618h12M350 624h12M350 630h8" fill="none" stroke="#8172ed" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="398" y="615" fill="#344b6c" font-size="13" font-weight="600">บัตรและแพ็กเกจ</text>
+  <text x="398" y="638" class="muted" font-size="11">ราคา จำนวนทั้งหมด และจำนวนที่จำหน่ายแล้ว</text>
+  <rect x="1211" y="605" width="130" height="40" rx="9" fill="#fff" stroke="#dfe8f4"/>
+  <path d="M1230 618v12m-5-5 5 5 5-5M1225 635h10" fill="none" stroke="#587195" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1244" y="630" fill="#587195" font-size="11">ส่งออก CSV</text>
+
+  <rect x="314" y="682" width="1048" height="86" rx="11" fill="#fbfcff" stroke="#edf1f7"/>
+  <rect x="332" y="701" width="48" height="48" rx="12" fill="#fff4e5"/>
+  <path d="M346 713l6-4 5 3 5-3 6 4-3 7-4-2v14h-11v-14l-4 2z" fill="none" stroke="#d69b39" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="398" y="715" fill="#344b6c" font-size="13" font-weight="600">เสื้อที่ระลึก</text>
+  <text x="398" y="738" class="muted" font-size="11">รายการสินค้า ไซซ์ ราคา และจำนวนคงเหลือ</text>
+  <rect x="1211" y="705" width="130" height="40" rx="9" fill="#fff" stroke="#dfe8f4"/>
+  <path d="M1230 718v12m-5-5 5 5 5-5M1225 735h10" fill="none" stroke="#587195" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1244" y="730" fill="#587195" font-size="11">ส่งออก CSV</text>
+
+  <text x="286" y="957" fill="#a1aec0" font-size="10">Alumni Reunion Management System</text>
+</svg>
